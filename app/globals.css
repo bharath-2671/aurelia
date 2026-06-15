@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Time-of-day driven sky stops. Defaults to dawn; overridden at runtime
+     by the SkyProvider based on the user's local hour. */
+  --sky-top: #1A1530;
+  --sky-mid: #43306E;
+  --sky-horizon: #FFC9A3;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply text-moon font-sans antialiased;
+    min-height: 100dvh;
+    background: linear-gradient(
+      180deg,
+      var(--sky-top) 0%,
+      var(--sky-mid) 55%,
+      var(--sky-horizon) 100%
+    );
+    background-attachment: fixed;
+    transition: --sky-top 1.2s ease, --sky-mid 1.2s ease, --sky-horizon 1.2s ease;
+  }
+
+  /* Quiet focus ring that still meets the accessibility floor */
+  :focus-visible {
+    outline: 2px solid theme("colors.aurora.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Core glass surface — the floating panels over the sky */
+  .glass {
+    @apply rounded-glass border border-white/10 shadow-glass;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  .glass-strong {
+    @apply rounded-glass border border-white/15 shadow-glass;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  }
+
+  /* Skeleton shimmer for loading states */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.12) 50%,
+      rgba(255, 255, 255, 0.04) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* Honor reduced-motion preferences across the whole app */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
